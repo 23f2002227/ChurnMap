@@ -136,10 +136,10 @@ customer-segmentation/
 
 ## Screenshots
 
-- Dashboard overview: placeholder
-- Segmentation view: placeholder
-- Churn analysis view: placeholder
-- Prediction workflow: placeholder
+- Dashboard overview:placeholder
+- Segmentation view:placeholder
+- Churn analysis view:placeholder
+- Prediction workflow:placeholder
 
 ## What This Project Does
 
