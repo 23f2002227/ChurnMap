@@ -64,167 +64,242 @@ def inject_styles() -> None:
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
         :root {
             --bg: #f4f7f4;
-            --surface: rgba(255, 255, 255, 0.82);
+            --surface: rgba(255, 255, 255, 0.7);
             --surface-strong: #ffffff;
             --text: #0f172a;
             --muted: #4b5563;
             --line: rgba(15, 23, 42, 0.08);
             --accent: #0f766e;
-            --accent-soft: #dff7f1;
+            --accent-soft: rgba(15, 118, 110, 0.15);
             --danger: #dc2626;
+            --glow: rgba(15, 118, 110, 0.4);
         }
 
         .stApp {
             background:
-                radial-gradient(circle at top left, rgba(15, 118, 110, 0.12), transparent 28%),
-                radial-gradient(circle at top right, rgba(29, 78, 216, 0.10), transparent 22%),
+                radial-gradient(circle at top left, rgba(15, 118, 110, 0.15), transparent 30%),
+                radial-gradient(circle at top right, rgba(29, 78, 216, 0.12), transparent 25%),
                 linear-gradient(180deg, #f8fbf9 0%, var(--bg) 100%);
             color: var(--text);
             font-family: "Manrope", sans-serif;
+            background-attachment: fixed;
         }
 
         .block-container {
             padding-top: 2rem;
-            padding-bottom: 2rem;
+            padding-bottom: 3rem;
             max-width: 1240px;
         }
 
         section[data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
-            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(17, 24, 39, 0.98) 100%);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
         }
 
         section[data-testid="stSidebar"] * {
-            color: #e5eef7;
+            color: #f1f5f9;
             font-family: "Manrope", sans-serif;
         }
 
         .hero {
-            background: linear-gradient(135deg, rgba(15, 118, 110, 0.96), rgba(12, 74, 110, 0.94));
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.9), rgba(12, 74, 110, 0.92));
             border-radius: 28px;
-            padding: 28px 30px;
+            padding: 36px 40px;
             color: white;
-            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.14);
-            margin-bottom: 1.2rem;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.35);
         }
 
         .hero h1 {
-            font-size: 2.2rem;
-            line-height: 1.05;
-            margin-bottom: 0.5rem;
+            font-size: 2.6rem;
+            line-height: 1.1;
+            margin-bottom: 0.75rem;
             font-weight: 800;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
 
         .hero p {
             max-width: 820px;
             margin: 0;
-            color: rgba(255, 255, 255, 0.86);
-            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            font-weight: 500;
         }
 
         .section-title {
-            font-size: 1.15rem;
+            font-size: 1.35rem;
             font-weight: 800;
             color: var(--text);
-            margin: 1rem 0 0.7rem 0;
+            margin: 2rem 0 1rem 0;
+            letter-spacing: -0.01em;
         }
 
         .metric-card {
             background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 22px;
-            padding: 18px 18px 14px 18px;
-            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.05);
-            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -10px rgba(15, 118, 110, 0.15);
+            border-color: rgba(15, 118, 110, 0.3);
         }
 
         .metric-label {
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.1em;
             color: var(--muted);
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
         }
 
         .metric-value {
-            font-size: 1.75rem;
+            font-size: 2.25rem;
             font-weight: 800;
             color: var(--text);
-            margin-bottom: 0.2rem;
+            margin-bottom: 0.25rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .metric-note {
-            font-size: 0.86rem;
+            font-size: 0.9rem;
             color: var(--muted);
+            font-weight: 500;
         }
 
         .panel {
             background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            padding: 14px 16px 8px 16px;
-            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.05);
-            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .panel:hover {
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.1);
         }
 
         .panel h3 {
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 800;
-            margin: 0.25rem 0 0.75rem 0;
+            margin: 0 0 1.25rem 0;
             color: var(--text);
+            letter-spacing: -0.01em;
         }
 
         .badge {
             display: inline-block;
-            padding: 0.42rem 0.8rem;
+            padding: 0.5rem 1rem;
             border-radius: 999px;
             background: var(--accent-soft);
             color: var(--accent);
-            font-size: 0.84rem;
-            font-weight: 700;
-            margin-right: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.1);
+            backdrop-filter: blur(4px);
         }
 
         .prediction-card {
-            background: linear-gradient(180deg, #ffffff 0%, #f7fbfa 100%);
-            border: 1px solid rgba(15, 118, 110, 0.12);
-            border-radius: 24px;
-            padding: 20px;
-            box-shadow: 0 18px 38px rgba(15, 23, 42, 0.06);
+            background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(247,251,250,0.8) 100%);
+            border: 1px solid rgba(15, 118, 110, 0.2);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 20px 40px -12px rgba(15, 118, 110, 0.15);
+            backdrop-filter: blur(16px);
+            transition: all 0.3s ease;
+        }
+
+        .prediction-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(15, 118, 110, 0.25);
+            border-color: rgba(15, 118, 110, 0.4);
         }
 
         .prediction-title {
-            font-size: 1.1rem;
+            font-size: 1.25rem;
             font-weight: 800;
             color: var(--text);
-            margin-bottom: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--line);
         }
 
         .stButton button, .stFormSubmitButton button {
-            background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
             color: white;
             border: none;
             border-radius: 999px;
-            padding: 0.7rem 1.25rem;
+            padding: 0.75rem 1.5rem;
             font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 10px 20px -5px var(--glow);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+        }
+
+        .stButton button:hover, .stFormSubmitButton button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px var(--glow);
+            filter: brightness(1.1);
+        }
+        
+        .stButton button:active, .stFormSubmitButton button:active {
+            transform: translateY(0px);
+            box-shadow: 0 5px 10px -5px var(--glow);
         }
 
         .recommendation {
-            background: rgba(15, 118, 110, 0.07);
-            border: 1px solid rgba(15, 118, 110, 0.10);
-            border-radius: 16px;
-            padding: 0.85rem 0.95rem;
-            margin-bottom: 0.6rem;
+            background: rgba(15, 118, 110, 0.05);
+            border: 1px solid rgba(15, 118, 110, 0.15);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
             color: var(--text);
+            font-weight: 500;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        
+        .recommendation:hover {
+            transform: translateX(4px);
+            background: rgba(15, 118, 110, 0.08);
         }
         </style>
         """,
         unsafe_allow_html=True,
     )
+
 
 
 def get_color_sequence(df: pd.DataFrame) -> list[str]:
